@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Jobhunt LinkedIn Assistant",
+  "version": "2.2.0",
+  "description": "Single-click LinkedIn Search + Easy Apply + Report sync. Scans jobs, submits Easy Apply directly, logs any Easy Apply issues under Needs Manual Action in report.html, and saves external postings.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://*.linkedin.com/*",
+    "http://127.0.0.1:8765/*",
+    "http://localhost/*",
+    "https://integrate.api.nvidia.com/*"
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Jobhunt LinkedIn Assistant",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://*.linkedin.com/jobs/*",
+        "https://www.linkedin.com/company/*/jobs*",
+        "https://*.linkedin.com/company/*/jobs*",
+        "https://www.linkedin.com/my-items/saved-jobs*",
+        "https://*.linkedin.com/my-items/saved-jobs*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

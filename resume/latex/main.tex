@@ -1,0 +1,105 @@
+%-------------------------
+% Resume in Latex
+% Author : Audric Serador
+% Inspired by: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+% jobhunt: this is the user's own Overleaf template, unchanged except the two
+% pdfTeX-only lines marked "jobhunt" below, which now run only under pdfTeX
+% (Overleaf) and are skipped by the XeTeX engine Tectonic uses.
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{fontawesome5}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{mwe} % for blindtext and example-image-a in example
+\usepackage{wrapfig}
+
+\usepackage{iftex}\ifPDFTeX\input{glyphtounicode}\fi % jobhunt
+
+% Custom font
+% jobhunt: under XeTeX (Tectonic) load the same Type 1 Lato files and OT1
+% encoding pdfTeX uses on Overleaf, so widths, line breaks and copied text
+% (plain "-" hyphens) match the Overleaf PDF exactly.
+\ifXeTeX\usepackage[OT1]{fontenc}\usepackage[default,type1]{lato}\else
+\usepackage[default]{lato}
+\fi
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\ifPDFTeX\pdfgentounicode=1\fi % jobhunt
+\ifXeTeX\XeTeXgenerateactualtext=1\fi % jobhunt: copied text keeps plain hyphens and "fi"
+
+%-------------------------%
+% Custom commands
+\begin{document}
+\include{custom-commands}
+
+%-------------------------------------------%
+%%%%%%  RESUME STARTS HERE  %%%%%
+
+%----------HEADING----------%
+\input{src/heading}
+
+%-----------EDUCATION-----------%
+\input{src/education.tex}
+
+%-----------SUMMARY-----------%
+\input{src/summary.tex}
+
+%-----------EXPERIENCE-----------%
+\input{src/experience}
+
+%-----------PROJECTS-----------%
+\input{src/projects}
+
+%-----------SKILLS-----------%
+\input{src/skills.tex}
+
+%-----------ACHIEVEMENTS-----------%
+\input{src/achievements}
+
+%-----------POR-----------%
+\input{src/socialEngagements}
+
+
+% jobhunt: experience.tex opens a list it never closes, so every later
+% section sits inside it (that is the 0.15in indent in the original PDF).
+% Overleaf closes it at \end{document} with an error; this closes it quietly.
+\resumeSubHeadingListEnd
+%-------------------------------------------%
+\end{document}

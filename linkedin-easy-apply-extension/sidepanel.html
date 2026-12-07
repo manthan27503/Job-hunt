@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Auto-Apply & Harvester</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-icon">💼</div>
+      <div class="logo-text">
+        <h2>LinkedIn Auto-Apply</h2>
+        <span class="subtext">Easy Apply Bot + Special Mention Sync</span>
+      </div>
+    </div>
+    <div class="header-pills">
+      <div id="bridgePill" class="status-pill offline" title="Jobhunt sync server 127.0.0.1:8765">Bridge Off</div>
+      <div id="statusPill" class="status-pill idle">Idle</div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-run">⚡ LinkedIn Run</button>
+    <button class="tab-btn" data-tab="tab-profile">⚙️ Profile & AI</button>
+  </nav>
+
+  <!-- TAB 1: LINKEDIN RUNNER -->
+  <section id="tab-run" class="tab-pane active">
+    <div class="filter-box">
+      <label class="checkbox-row">
+        <input type="checkbox" id="liFilterExperience" checked>
+        <span><strong>0-1 yrs / Fresher Only</strong> (Skip 2+ yrs, Senior, Lead, Manager)</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="liAutoSubmit" checked>
+        <span><strong>Auto-Submit Easy Apply</strong> (Uncheck to pause on Review)</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="liEnableRoleFilter">
+        <span><strong>Filter by Role Keywords</strong> (Off = process all search jobs)</span>
+      </label>
+      <div class="form-group" id="liRoleKeywordsGroup" style="display:none;">
+        <input type="text" id="liTargetRoles" value="Analyst, Business Analyst, Data Analyst, Product Analyst, Growth, Operations">
+      </div>
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="liDelay">Delay</label>
+          <select id="liDelay">
+            <option value="1500">1.5s (Fast)</option>
+            <option value="2500" selected>2.5s (Safe)</option>
+            <option value="4000">4.0s (Relaxed)</option>
+          </select>
+        </div>
+        <div class="form-group half">
+          <label for="liMaxJobs">Max Jobs</label>
+          <input type="number" id="liMaxJobs" value="30" min="1" max="100">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:7px 9px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-size:11px; font-weight:600; color:#93c5fd;">📄 Resume (jobhunt.run PDFs)</span>
+        <span id="liResumeCount" style="font-size:10px; color:var(--text-secondary);">Auto-match</span>
+      </div>
+      <div class="form-row" style="gap:4px;">
+        <input type="text" id="liResumeSearch" placeholder="Filter company / role PDF..." style="flex:0.8; padding:4px 6px; font-size:11px;">
+        <select id="liResumeSelect" style="flex:1.2; padding:4px 6px; font-size:11px;">
+          <option value="auto">✨ Auto-Match Best PDF (jobhunt.run)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button id="btnStartBatch" class="btn btn-li">▶️ Auto-Apply (Batch)</button>
+      <button id="btnApplyCurrent" class="btn btn-emerald" title="Apply to the currently opened job / modal right now">⚡ Apply Current Job</button>
+    </div>
+
+    <div class="action-row">
+      <button id="btnStop" class="btn btn-danger btn-sm" disabled style="flex:1;">⏹️ Stop</button>
+      <button id="btnDiagnose" class="btn btn-secondary btn-sm" style="flex:1.2;" title="Inspect live LinkedIn page elements without clicking or applying">🔍 Test Page Scan</button>
+      <button id="btnClearLog" class="btn btn-secondary btn-sm">🧹</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Scanned</div>
+        <div id="statScanned" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" style="color:var(--danger);">Skipped</div>
+        <div id="statSkipped" class="stat-val" style="color:var(--danger);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" style="color:var(--success);">Applied</div>
+        <div id="statApplied" class="stat-val" style="color:var(--success);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" style="color:var(--li-sky);">Saved</div>
+        <div id="statSaved" class="stat-val" style="color:var(--li-sky);">0</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="log-header">
+        <span>Live Easy Apply Diagnostics</span>
+      </div>
+      <div id="logContainer" class="log-container">
+        <div class="log-entry info">Ready. Open LinkedIn Jobs search or a job post, then click "Test Page Scan" or "Auto-Apply".</div>
+      </div>
+    </div>
+
+    <div class="opp-header">
+      <div>
+        <strong style="font-size:12px;">📊 Saved & ⭐ Special Mentions</strong>
+        <span id="oppCountBadge" style="font-size:10.5px; color:var(--text-secondary); margin-left:4px;">(0)</span>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <button id="btnExportJsonl" class="btn btn-li btn-sm" style="flex:0;">📥 .jsonl</button>
+        <button id="btnClearOpps" class="btn btn-secondary btn-sm">🗑️</button>
+      </div>
+    </div>
+    <div id="oppListContainer" class="opp-list"></div>
+  </section>
+
+  <!-- TAB 2: PROFILE & AI SETTINGS -->
+  <section id="tab-profile" class="tab-pane">
+    <div class="card">
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="profFirst">First Name</label>
+          <input type="text" id="profFirst">
+        </div>
+        <div class="form-group half">
+          <label for="profLast">Last Name</label>
+          <input type="text" id="profLast">
+        </div>
+      </div>
+      <div class="form-row" style="margin-top:6px;">
+        <div class="form-group half">
+          <label for="profEmail">Email</label>
+          <input type="email" id="profEmail">
+        </div>
+        <div class="form-group half">
+          <label for="profPhone">Phone</label>
+          <input type="text" id="profPhone">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:6px;">
+        <label for="profLocation">Location / City</label>
+        <input type="text" id="profLocation">
+      </div>
+      <div class="form-row" style="margin-top:6px;">
+        <div class="form-group half">
+          <label for="profCtc">Expected CTC (LPA)</label>
+          <input type="text" id="profCtc" value="12">
+        </div>
+        <div class="form-group half">
+          <label for="profNotice">Notice Period (Days)</label>
+          <input type="text" id="profNotice" value="15">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:6px;">
+        <label for="profLinkedIn">LinkedIn URL</label>
+        <input type="text" id="profLinkedIn">
+      </div>
+      <div class="form-group" style="margin-top:6px;">
+        <label for="profPortfolio">GitHub / Portfolio</label>
+        <input type="text" id="profPortfolio">
+      </div>
+      <div class="form-group" style="margin-top:6px;">
+        <label for="profSkills">Skills Summary</label>
+        <textarea id="profSkills" rows="2"></textarea>
+      </div>
+      <div class="form-group" style="margin-top:6px; padding:8px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius:6px;">
+        <label style="display:block; font-size:11px; color:var(--text-secondary); margin-bottom:4px;">🎯 Custom Instructions (applied to AI screening answers)</label>
+        <textarea id="liCustomInstructions" rows="2" placeholder="• Do not click final submit\n• Notice period: 15 days\n• Open to relocation"></textarea>
+        <small style="color:var(--text-secondary); font-size:10px;">Saved prompts override default AI behavior for LinkedIn Easy Apply field answers.</small>
+      </div>
+      <div class="form-group" style="margin-top:6px;">
+        <label for="nvidiaKey">NVIDIA API Key:</label>
+        <input type="password" id="nvidiaKey" placeholder="nvapi-...">
+      </div>
+      <div class="form-group" style="margin-top:6px;">
+        <label for="nvidiaModel">NVIDIA Model (auto form-filler + cover letter)</label>
+        <select id="nvidiaModel">
+          <option value="nvidia/nemotron-3.5-lightning-30b-a3b" selected>Nemotron 3.5 Lightning 30B A3B (fast form-filling, 1M ctx)</option>
+          <option value="nvidia/nemotron-3.5-bolt-e4b">Nemotron 3.5 Bolt E4B (ultra-fast fallback, 64K ctx)</option>
+          <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">Nemotron 3.5 Super VL 120B A12B (cover letters + vision)</option>
+          <option value="nvidia/nemotron-3-ultra-550b-a55b">Nemotron 3 Ultra 550B A55B (deep reasoning fallback, 1M ctx)</option>
+          <option value="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning">Nemotron 3 Nano Omni 30B A3B (multimodal reasoning, 262K ctx)</option>
+        </select>
+        <small style="color:var(--text-secondary); font-size:10px;">Form-filling uses 3.5-Lightning → 3.5-Bolt → 3.5-Super-VL failover. Cover letters use 3.5-Super-VL → 3-Ultra → 3.5-Lightning failover.</small>
+      </div>
+      <button id="btnSaveProfile" class="btn btn-li" style="margin-top:8px; width:100%;">💾 Save LinkedIn Settings</button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong style="font-size:12px;">🧠 Screening Q&A Memory (<span id="qaCount">0</span>)</strong>
+        <button id="btnSyncBridgeAnswers" class="btn btn-secondary btn-sm">🔄 Load Jobhunt Q&A</button>
+      </div>
+      <div style="display:flex; gap:4px; margin-bottom:6px;">
+        <input type="text" id="newQaQ" placeholder="Question..." style="flex:1;">
+        <input type="text" id="newQaA" placeholder="Answer..." style="flex:0.7;">
+        <button id="btnAddQa" class="btn btn-emerald btn-sm" style="flex:0;">+</button>
+        <label style="display:flex;align-items:center;gap:4px;margin:0;font-size:11px;color:var(--text-secondary);"><input type="checkbox" id="qaReplaceOnSave" checked> Replace same question on save</label>
+      </div>
+      <div id="qaList" style="max-height:140px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-size:11px;"></div>
+    </div>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

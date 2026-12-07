@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobhunt LinkedIn Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-badge">in</div>
+      <div>
+        <h1>Jobhunt LinkedIn</h1>
+        <span>Search • Easy Apply • Report</span>
+      </div>
+    </div>
+    <div class="pills">
+      <a id="bridgePill" class="pill offline" href="http://127.0.0.1:8765/report" target="_blank" title="Click to open HTML report when Bridge is online">Bridge Off</a>
+      <div id="statusPill" class="pill">Idle</div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tab-run">⚡ Run</button>
+    <button class="tab-btn" data-tab="tab-easyapply">🎯 Easy Apply</button>
+    <button class="tab-btn" data-tab="tab-settings">⚙️ Settings</button>
+  </nav>
+
+  <!-- TAB 1: SINGLE-CLICK UNIFIED RUN -->
+  <section id="tab-run" class="tab-pane active">
+    <div id="statusBanner" class="banner"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Scan Scope</span>
+        <button id="btnGoSettings" class="link-btn" type="button">Edit queries</button>
+      </div>
+      <div class="scope-toggle">
+        <button id="scopeAutoBtn" class="scope-btn active" type="button">🎯 Auto Saved Roles</button>
+        <button id="scopeCurrentBtn" class="scope-btn" type="button">📄 Current LinkedIn Tab</button>
+      </div>
+      <div class="scope-summary">
+        <span id="scopeSummaryText">5 roles · India · Past 7 days</span>
+        <span id="boundTabBadge" style="color:var(--sky);"></span>
+      </div>
+    </div>
+
+    <button id="btnStartUnified" class="btn btn-primary" type="button">
+      ▶ Start Search, Easy Apply &amp; Save Report
+    </button>
+
+    <div id="runControlsRow" class="row" style="display:none;">
+      <button id="btnPause" class="btn btn-secondary btn-sm grow" type="button">⏸ Pause</button>
+      <button id="btnResume" class="btn btn-secondary btn-sm grow" type="button" style="display:none;">▶ Resume</button>
+      <button id="btnStop" class="btn btn-danger btn-sm grow" type="button">⏹ Stop</button>
+    </div>
+
+    <div class="row">
+      <button id="btnApplyCurrent" class="btn btn-emerald btn-sm grow" type="button" title="Apply only to the currently open job posting">⚡ Apply Open Job</button>
+      <button id="btnDiagnose" class="btn btn-secondary btn-sm" type="button" title="Inspect current LinkedIn page elements">🔍 Test Scan</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Progress</span>
+        <span id="runPhase" style="color:var(--sky);">Idle</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div id="progressText" class="progress-text">Ready. Open LinkedIn Jobs and click Start.</div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div id="statScanned" class="stat-val">0</div>
+          <div class="stat-lbl">Scanned</div>
+        </div>
+        <div class="stat green">
+          <div id="statApplied" class="stat-val">0</div>
+          <div class="stat-lbl">Applied</div>
+        </div>
+        <div class="stat amber">
+          <div id="statEaFailed" class="stat-val">0</div>
+          <div class="stat-lbl">EA Issues</div>
+        </div>
+        <div class="stat sky">
+          <div id="statSavedExt" class="stat-val">0</div>
+          <div class="stat-lbl">Saved Ext</div>
+        </div>
+      </div>
+      <div class="meta-line">
+        <span>Skipped: <b id="statSkipped">0</b> · Dupes: <b id="statDupes">0</b></span>
+        <span id="pendingSyncText"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Activity Log</span>
+        <button id="btnClearLog" class="link-btn" type="button">Clear</button>
+      </div>
+      <div id="logBox" class="log-box">
+        <div class="log-entry info">Ready. Single run scans jobs, submits Easy Apply, logs any Easy Apply issues to report.html, and saves external jobs.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Recent Items (<span id="oppCount">0</span>)</span>
+        <div class="row" style="gap:8px;">
+          <button id="btnRetrySync" class="link-btn" type="button" style="display:none;">🔄 Retry Sync</button>
+          <button id="btnExportJsonl" class="link-btn" type="button">📥 .jsonl</button>
+          <button id="btnClearOpps" class="link-btn" type="button" style="color:var(--muted);">Clear</button>
+        </div>
+      </div>
+      <div id="oppList" class="opp-list">
+        <div class="hint" style="text-align:center; padding:8px;">No processed jobs yet.</div>
+      </div>
+      <div class="hint">View full sections in <code>.\jobhunt.bat report --html</code> (Easy Apply issues + LinkedIn Recommended Openings).</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Recorded Runs</span></div>
+      <div id="runHistoryList" class="opp-list">
+        <div class="hint" style="text-align:center; padding:8px;">No recorded runs yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EASY APPLY DEDICATED MODE -->
+  <section id="tab-easyapply" class="tab-pane">
+    <div id="eaBanner" class="banner"></div>
+
+    <div class="card">
+      <div class="card-title"><span>Easy Apply Filters</span></div>
+      <label class="check-row">
+        <input type="checkbox" id="cfgEasyApplyOnly" checked>
+        <span><strong>Easy Apply Only</strong> (skip external/unknown apply methods)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="cfgEntryLevelOnly" checked>
+        <span><strong>Entry Level / Internship</strong> (LinkedIn experience filter)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="cfgScanOnly">
+        <span><strong>Scan Only</strong> (find eligible jobs without submitting)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="cfgRequireAnalyst">
+        <span><strong>Analyst JD Signals Only</strong> (require SQL/BI/reporting keywords in JD)</span>
+      </label>
+    </div>
+
+    <button id="btnStartEasyApply" class="btn btn-emerald" type="button" style="width:100%;padding:11px 14px;font-size:13px;">
+      🎯 Start Easy Apply Scan
+    </button>
+
+    <div id="eaRunControlsRow" class="row" style="display:none;">
+      <button id="eaPause" class="btn btn-secondary btn-sm grow" type="button">⏸ Pause</button>
+      <button id="eaResume" class="btn btn-secondary btn-sm grow" type="button" style="display:none;">▶ Resume</button>
+      <button id="eaStop" class="btn btn-danger btn-sm grow" type="button">⏹ Stop</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Easy Apply Stats</span></div>
+      <div id="eaProgressText" class="progress-text" style="margin-bottom:8px;">Ready. Open LinkedIn Jobs and click Start Easy Apply Scan.</div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div id="statEaEligible" class="stat-val">0</div>
+          <div class="stat-lbl">Eligible</div>
+        </div>
+        <div class="stat green">
+          <div id="statEaNewApplied" class="stat-val">0</div>
+          <div class="stat-lbl">New Applied</div>
+        </div>
+        <div class="stat sky">
+          <div id="statEaAlreadyApplied" class="stat-val">0</div>
+          <div class="stat-lbl">Prev Applied</div>
+        </div>
+        <div class="stat amber">
+          <div id="statEaReview" class="stat-val">0</div>
+          <div class="stat-lbl">Needs Review</div>
+        </div>
+      </div>
+      <div class="meta-line" style="margin-top:8px;">
+        <span>Scanned: <b id="eaStatScanned">0</b> · Skipped: <b id="eaStatSkipped">0</b> · Issues: <b id="eaStatIssues">0</b></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Recorded Runs</span></div>
+      <div id="eaHistoryList" class="opp-list">
+        <div class="hint" style="text-align:center; padding:8px;">No recorded runs yet.</div>
+      </div>
+    </div>
+
+    <div class="hint" style="text-align:center;padding:8px;">
+      Easy Apply mode uses the same run engine. Configure queries and profile in Settings.
+    </div>
+  </section>
+
+  <!-- TAB 3: SETTINGS (AUTO-SAVED, PRE-FILLED) -->
+  <section id="tab-settings" class="tab-pane">
+    <div id="settingsBanner" class="banner"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Search &amp; Filters</span>
+        <button id="btnLoadWorkspaceQueries" class="link-btn" type="button">🔄 Load .env Queries</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="cfgQueries">Role Queries (comma-separated, pre-filled)</label>
+          <textarea id="cfgQueries" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="cfgLocation">Location</label>
+          <input type="text" id="cfgLocation" value="India">
+        </div>
+        <div class="field">
+          <label for="cfgDateRange">Posted Within</label>
+          <select id="cfgDateRange">
+            <option value="Past 24 hours">Past 24 hours</option>
+            <option value="Past 7 days" selected>Past 7 days</option>
+            <option value="Past 30 days">Past 30 days</option>
+            <option value="Any time">Any time</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgMaxJobs">Max Jobs / Query</label>
+          <input type="number" id="cfgMaxJobs" min="1" max="200" value="40">
+        </div>
+        <div class="field">
+          <label for="cfgDelay">Step Delay</label>
+          <select id="cfgDelay">
+            <option value="1500">1.5s (Fast)</option>
+            <option value="2200" selected>2.2s (Safe)</option>
+            <option value="3500">3.5s (Relaxed)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="cfgFilterExperience" checked>
+        <span><strong>0–1 yrs / Fresher Only</strong> (skip 2+ yrs, Senior, Lead, Manager)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="cfgAutoSubmit" checked>
+        <span><strong>Auto-Submit Easy Apply</strong> (uncheck to pause before Submit &amp; save to report)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="cfgEnableRoleFilter">
+        <span><strong>Strict Role Title Filter</strong></span>
+      </label>
+      <div id="roleFilterWrap" class="field full" style="display:none;">
+        <input type="text" id="cfgTargetRoles" value="Analyst, Business Analyst, Data Analyst, Product Analyst, BI Analyst, Consultant">
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="cfgDryRun">
+        <span>Dry run (scan &amp; test without saving to report)</span>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Resume &amp; AI Solver</span>
+        <span id="resumeCount" class="hint">Auto-match</span>
+      </div>
+      <div class="row">
+        <input type="text" id="resumeSearch" placeholder="Filter PDF..." style="flex:0.75;">
+        <select id="resumeSelect" style="flex:1.25;">
+          <option value="auto">✨ Auto-Match Best PDF</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nvidiaKey">NVIDIA API Key</label>
+        <input type="password" id="nvidiaKey" placeholder="nvapi-...">
+      </div>
+      <div class="field">
+        <label for="nvidiaModel">NVIDIA Model</label>
+        <select id="nvidiaModel">
+          <option value="nvidia/nemotron-3.5-lightning-30b-a3b" selected>Nemotron 3.5 Lightning 30B (fast form-fill)</option>
+          <option value="nvidia/nemotron-3.5-bolt-e4b">Nemotron 3.5 Bolt E4B (ultra-fast fallback)</option>
+          <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">Nemotron 3.5 Super VL 120B (vision + cover)</option>
+          <option value="nvidia/nemotron-3-ultra-550b-a55b">Nemotron 3 Ultra 550B (deep reasoning)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="customInstructions">Custom AI Instructions</label>
+        <textarea id="customInstructions" rows="2" placeholder="Notice period: 15 days; Open to relocation"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Candidate Profile</span></div>
+      <div class="form-grid">
+        <div class="field"><label for="profFirst">First Name</label><input type="text" id="profFirst"></div>
+        <div class="field"><label for="profLast">Last Name</label><input type="text" id="profLast"></div>
+        <div class="field"><label for="profEmail">Email</label><input type="email" id="profEmail"></div>
+        <div class="field"><label for="profPhone">Phone</label><input type="text" id="profPhone"></div>
+        <div class="field full"><label for="profLocation">City / Location</label><input type="text" id="profLocation"></div>
+        <div class="field"><label for="profCtc">Expected CTC (LPA)</label><input type="text" id="profCtc"></div>
+        <div class="field"><label for="profNotice">Notice Period (Days)</label><input type="text" id="profNotice"></div>
+        <div class="field full"><label for="profLinkedIn">LinkedIn URL</label><input type="text" id="profLinkedIn"></div>
+        <div class="field full"><label for="profPortfolio">GitHub / Portfolio</label><input type="text" id="profPortfolio"></div>
+        <div class="field full"><label for="profSkills">Skills</label><textarea id="profSkills" rows="2"></textarea></div>
+      </div>
+      <div class="field">
+        <label for="cfgEndpoint">Local Receiver Endpoint</label>
+        <input type="text" id="cfgEndpoint" value="http://127.0.0.1:8765">
+      </div>
+      <button id="btnSaveSettings" class="btn btn-primary" type="button">💾 Save Settings</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Q&amp;A Memory (<span id="qaCount">0</span>)</span>
+        <div class="row" style="gap:8px;">
+          <button id="btnExportLinkedInData" class="link-btn" type="button" title="Export Profile & Q&A Memory JSON for Autopilot AI">📤 Export Data JSON</button>
+          <button id="btnSyncBridgeAnswers" class="link-btn" type="button">🔄 Load apply_answers.json</button>
+        </div>
+      </div>
+      <div class="row">
+        <input type="text" id="newQaQ" placeholder="Question..." class="grow">
+        <input type="text" id="newQaA" placeholder="Answer..." style="width:95px;">
+        <button id="btnAddQa" class="btn btn-emerald btn-sm" type="button">+</button>
+      </div>
+      <div id="qaList" class="qa-list"></div>
+    </div>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

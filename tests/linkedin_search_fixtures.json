@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "updated": "2026-11-28",
+  "fixtures": [
+    {
+      "name": "external link with required query parameter",
+      "description": "Confirmed external application with a functional query parameter that must be preserved.",
+      "job": {
+        "jobId": "4000000001",
+        "title": "Data Analyst",
+        "company": "Contoso Ltd",
+        "location": "Bengaluru, Karnataka, India",
+        "work_mode": "Hybrid",
+        "posted": "3 days ago",
+        "easy_apply": false,
+        "apply_method": "confirmed_external",
+        "external_apply_url": "https://careers.contoso.com/apply/12345?utm_source=linkedin&campaign=da",
+        "company_url": "https://www.linkedin.com/company/contoso-ltd/",
+        "company_verified": true,
+        "employee_count": "1001-5000 employees",
+        "followers": "12K followers",
+        "industry": "Software Development",
+        "description": "We are hiring a Data Analyst with SQL and Power BI experience. 0-2 years.",
+        "source": "linkedin_search"
+      },
+      "expect": {
+        "verdict": "keep",
+        "status": "added",
+        "apply_method": "confirmed_external",
+        "external_apply_url_contains": "utm_source=linkedin"
+      }
+    },
+    {
+      "name": "Easy Apply card",
+      "description": "Easy Apply job must be skipped, not saved as external.",
+      "job": {
+        "jobId": "4000000002",
+        "title": "BI Analyst",
+        "company": "Fabrikam Inc",
+        "location": "Remote, India",
+        "work_mode": "Remote",
+        "posted": "1 day ago",
+        "easy_apply": true,
+        "apply_method": "easy_apply",
+        "external_apply_url": "",
+        "company_url": "https://www.linkedin.com/company/fabrikam-inc/",
+        "company_verified": true,
+        "employee_count": "5001-10000 employees",
+        "followers": "50K followers",
+        "industry": "Software Development",
+        "description": "BI Analyst role. Easy Apply only.",
+        "source": "linkedin_search"
+      },
+      "expect": {
+        "verdict": "keep",
+        "status": "added",
+        "apply_method": "easy_apply",
+        "easy_apply": true
+      },
+      "note": "The extension skips Easy Apply cards before sending to the receiver, so the receiver never sees them. This fixture tests that detectApply correctly classifies as easy_apply."
+    },
+    {
+      "name": "missing button (unknown)",
+      "description": "No Apply button visible: application type is unknown, not external. Must not be treated as a candidate for Search sync.",
+      "job": {
+        "jobId": "4000000003",
+        "title": "Data Analyst",
+        "company": "Mystery Co",
+        "location": "Pune, Maharashtra, India",
+        "work_mode": "On-site",
+        "posted": "5 days ago",
+        "easy_apply": false,
+        "apply_method": "unknown",
+        "external_apply_url": "",
+        "company_url": "https://www.linkedin.com/company/mystery-co/",
+        "company_verified": false,
+        "employee_count": "11-50 employees",
+        "followers": "500 followers",
+        "industry": "Information Technology",
+        "description": "Data Analyst role. No apply button visible on the page.",
+        "source": "linkedin_search"
+      },
+      "expect": {
+        "verdict": "reject",
+        "apply_method": "unknown"
+      },
+      "note": "Small, unverified employer with unknown apply type - rejected by receiver (below employee threshold, no verification)."
+    },
+    {
+      "name": "stale pane",
+      "description": "Detail pane belongs to a previous card; the title did not update after clicking. Content must not be borrowed from the stale pane.",
+      "job": {
+        "jobId": "4000000004",
+        "title": "Data Analyst",
+        "company": "Stale Corp",
+        "location": "Chennai, Tamil Nadu, India",
+        "work_mode": "Hybrid",
+        "posted": "2 days ago",
+        "easy_apply": false,
+        "apply_method": "confirmed_external",
+        "external_apply_url": "https://stalecorp.example.com/careers/job/999?ref=li",
+        "company_url": "https://www.linkedin.com/company/stale-corp/",
+        "company_verified": false,
+        "employee_count": "201-500 employees",
+        "followers": "2K followers",
+        "industry": "Software Development",
+        "description": "Data Analyst role at Stale Corp.",
+        "source": "linkedin_search"
+      },
+      "expect": {
+        "verdict": "reject",
+        "note": "Pane verification: title mismatch means details not trusted; falls back to card text only. Small unverified employer is rejected."
+      }
+    },
+    {
+      "name": "same employer and title, different vacancy IDs",
+      "description": "Two jobs at the same company with the same title but different LinkedIn job IDs are distinct vacancies; both may be kept.",
+      "jobs": [
+        {
+          "jobId": "4000000005",
+          "title": "Business Analyst",
+          "company": "Globex Corp",
+          "location": "Bengaluru, Karnataka, India",
+          "work_mode": "Hybrid",
+          "posted": "1 day ago",
+          "easy_apply": false,
+          "apply_method": "confirmed_external",
+          "external_apply_url": "https://globex.example.com/apply/aaaa?utm_source=linkedin",
+          "company_url": "https://www.linkedin.com/company/globex-corp/",
+          "company_verified": true,
+          "employee_count": "10001+ employees",
+          "followers": "100K followers",
+          "industry": "Software Development",
+          "description": "Business Analyst role. Requirement A.",
+          "source": "linkedin_search"
+        },
+        {
+          "jobId": "4000000006",
+          "title": "Business Analyst",
+          "company": "Globex Corp",
+          "location": "Bengaluru, Karnataka, India",
+          "work_mode": "Hybrid",
+          "posted": "1 day ago",
+          "easy_apply": false,
+          "apply_method": "confirmed_external",
+          "external_apply_url": "https://globex.example.com/apply/bbbb?utm_source=linkedin",
+          "company_url": "https://www.linkedin.com/company/globex-corp/",
+          "company_verified": true,
+          "employee_count": "10001+ employees",
+          "followers": "100K followers",
+          "industry": "Software Development",
+          "description": "Business Analyst role. Requirement B.",
+          "source": "linkedin_search"
+        }
+      ],
+      "expect": {
+        "added": 2,
+        "duplicates": 0,
+        "note": "Different vacancy IDs => two distinct records, not collapsed by employer+title."
+      }
+    },
+    {
+      "name": "rediscovery of existing Referral job",
+      "description": "A job previously marked Referral by company-site automation should keep its Referral status when found again on LinkedIn.",
+      "job": {
+        "jobId": "4000000007",
+        "title": "Product Analyst",
+        "company": "Acme Corp",
+        "location": "Hyderabad, Telangana, India",
+        "work_mode": "Remote",
+        "posted": "4 days ago",
+        "easy_apply": false,
+        "apply_method": "confirmed_external",
+        "external_apply_url": "https://acme.example.com/careers/product-analyst?source=linkedin",
+        "company_url": "https://www.linkedin.com/company/acme-corp/",
+        "company_verified": true,
+        "employee_count": "5001-10000 employees",
+        "followers": "30K followers",
+        "industry": "Software Development",
+        "description": "Product Analyst role. SQL, Python, A/B testing.",
+        "source": "linkedin_search"
+      },
+      "expect": {
+        "status": "duplicate",
+        "note": "Same LinkedIn job ID => duplicate. Existing Referral entry keeps its status and gains the LinkedIn Search badge."
+      }
+    },
+    {
+      "name": "run exceeding 200 records",
+      "description": "A batch of 250 jobs must not be silently truncated; the receiver reports truncation and stops at 200.",
+      "jobs": "{{250 jobs}}",
+      "expect": {
+        "added": 0,
+        "truncated": true,
+        "truncated_count": 50,
+        "note": "Receiver stops at MAX_PAYLOAD_RECORDS=200 and reports truncated=true."
+      }
+    }
+  ]
+}

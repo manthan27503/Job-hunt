@@ -1,0 +1,279 @@
+{
+  "_README": "Skills-section configurations (4-5 one-line groups). Items come only from your skill lines in facts.json, or are shown by your projects and work (resume/validate.py SKILL_EXTRA, each tied to an evidence atom). Configurations differ in grouping and emphasis; reordering the same lines does not count as a new one. At build time the items a posting asks for are also moved to the front of each line.",
+  "method": "authored",
+  "candidates": [
+    {"id": "SK-01", "focus": "template (v6/v7)", "families": ["product", "growth", "da", "bi", "ba"], "method": "verbatim", "lines": [
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "BI & Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Excel (Pivot Tables, Power Query)", "Google Analytics 4", "Looker Studio"]},
+      {"label": "Analytics Methods", "items": ["A/B Testing", "KPI Tracking", "Funnel Analysis", "Exploratory Data Analysis", "Data Cleaning", "ETL"]},
+      {"label": "Product & Business", "items": ["SaaS Metrics (CAC, LTV, Churn)", "AARRR Funnel", "North Star Metric", "GTM Strategy", "CRO"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Strategic Thinking", "Communication", "Leadership", "Problem-Solving", "Adaptability"]}]},
+    {"id": "SK-02", "focus": "analyst generalist (v4 grouping)", "families": ["ba", "consulting", "da"], "lines": [
+      {"label": "Programming & Databases", "items": ["SQL (MySQL, PostgreSQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "Data Analytics", "items": ["Data Cleaning", "ETL", "Data Integration", "Exploratory Data Analysis (EDA)", "DAX"]},
+      {"label": "Visualization & Reporting", "items": ["Power BI", "Tableau", "MS Excel (Pivot Tables, Power Query)", "PowerPoint", "Google Search Console"]},
+      {"label": "Business Analysis & Consulting", "items": ["A/B Testing", "Data-Driven Decision Making", "SEO"]},
+      {"label": "Professional Skills", "items": ["Analytical Thinking", "Communication", "Leadership", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-03", "focus": "data analyst, SQL depth", "families": ["da"], "lines": [
+      {"label": "SQL & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Window Functions", "CTEs", "Subqueries", "Schema Design", "Query Optimization"]},
+      {"label": "Python & Libraries", "items": ["Python (Pandas, NumPy)", "Matplotlib", "Seaborn"]},
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis", "Data Cleaning", "Data Aggregation", "Trend Analysis", "ETL"]},
+      {"label": "BI & Visualization", "items": ["Power BI (DAX)", "Tableau", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Problem-Solving", "Communication", "Adaptability"]}]},
+    {"id": "SK-04", "focus": "data analyst, Python first", "families": ["da"], "lines": [
+      {"label": "Languages & Libraries", "items": ["Python (Pandas, NumPy, Matplotlib, Seaborn)", "SQL (PostgreSQL, MySQL)"]},
+      {"label": "Data Preparation", "items": ["Data Cleaning", "ETL", "Data Integration", "Filtering & Aggregation"]},
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis", "Trend Analysis", "KPI Tracking", "A/B Testing"]},
+      {"label": "Dashboards & Reporting", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Excel (Pivot Tables, Power Query)"]}]},
+    {"id": "SK-05", "focus": "data analyst, tools first", "families": ["da", "bi"], "lines": [
+      {"label": "Data Tools", "items": ["SQL", "Python (Pandas, NumPy)", "Excel (Pivot Tables, Power Query)", "Power BI (DAX)", "Tableau"]},
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis", "Data Cleaning", "Trend Analysis", "KPI Tracking", "Funnel Analysis"]},
+      {"label": "Data Preparation", "items": ["ETL", "Data Integration", "Schema Design", "Query Optimization"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Problem-Solving", "Communication", "Team Collaboration"]}]},
+    {"id": "SK-06", "focus": "data quality and preparation", "families": ["da"], "lines": [
+      {"label": "Data Preparation", "items": ["Data Cleaning", "ETL", "Data Integration", "Schema Design", "Data Aggregation"]},
+      {"label": "SQL & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Window Functions", "CTEs", "Subqueries"]},
+      {"label": "Python & Libraries", "items": ["Python (Pandas, NumPy)", "Matplotlib", "Seaborn"]},
+      {"label": "BI & Visualization", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Problem-Solving", "Adaptability", "Communication"]}]},
+    {"id": "SK-07", "focus": "BI, dashboards first", "families": ["bi"], "lines": [
+      {"label": "BI & Visualization", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Interactive Dashboards", "Slicers & Drill-downs"]},
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Excel (Pivot Tables, Power Query)", "PowerPoint", "Google Analytics 4"]},
+      {"label": "SQL & Databases", "items": ["SQL (PostgreSQL, MySQL)", "CTEs", "Window Functions", "Query Optimization"]},
+      {"label": "Analysis Methods", "items": ["Trend Analysis", "Segmentation", "Exploratory Data Analysis", "Data Cleaning", "ETL"]}]},
+    {"id": "SK-08", "focus": "BI, reporting", "families": ["bi", "ba"], "lines": [
+      {"label": "Dashboards & Reporting", "items": ["Power BI (DAX)", "Tableau", "MS Excel (Pivot Tables, Power Query)", "PowerPoint"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Trend Analysis", "Experiment Tracking", "Data-Driven Decision Making"]},
+      {"label": "Data Preparation", "items": ["Data Cleaning", "ETL", "Data Integration"]},
+      {"label": "Soft Skills", "items": ["Communication", "Analytical Thinking", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-09", "focus": "BI, tools and SQL techniques", "families": ["bi", "da"], "lines": [
+      {"label": "Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Google Analytics 4", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "SQL Techniques", "items": ["Window Functions", "CTEs", "Subqueries", "Query Optimization", "Schema Design"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "Analytics Methods", "items": ["KPI Tracking", "Trend Analysis", "Data Cleaning", "ETL", "Exploratory Data Analysis"]}]},
+    {"id": "SK-10", "focus": "BI, sales reporting", "families": ["bi", "growth"], "lines": [
+      {"label": "BI & Visualization", "items": ["Power BI (DAX)", "Dashboard Design", "Slicers & Drill-downs", "Tableau"]},
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Sales Segmentation", "Trend Analysis", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "SQL & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Window Functions", "CTEs"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving", "Adaptability"]}]},
+    {"id": "SK-11", "focus": "business analyst, core", "families": ["ba"], "lines": [
+      {"label": "Business Analysis & Consulting", "items": ["Data-Driven Decision Making", "KPI Tracking", "A/B Testing", "Funnel Analysis", "SEO"]},
+      {"label": "Core Tools", "items": ["SQL", "Excel (Pivot Tables, Power Query)", "Power BI (DAX)", "PowerPoint", "Tableau"]},
+      {"label": "Data Analytics", "items": ["Data Cleaning", "Exploratory Data Analysis", "Trend Analysis", "ETL"]},
+      {"label": "Professional Skills", "items": ["Communication", "Analytical Thinking", "Problem-Solving", "Leadership", "Team Collaboration"]}]},
+    {"id": "SK-12", "focus": "business analyst, reporting and decisions", "families": ["ba", "bi"], "lines": [
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Trend Analysis", "Experiment Tracking", "Interactive Dashboards"]},
+      {"label": "Spreadsheets & BI", "items": ["Excel (Pivot Tables, Power Query)", "Power BI (DAX)", "Tableau", "PowerPoint"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Decision Support", "items": ["Data-Driven Decision Making", "Segmentation", "Funnel Analysis", "A/B Testing"]},
+      {"label": "Soft Skills", "items": ["Communication", "Strategic Thinking", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-13", "focus": "business analyst, business metrics", "families": ["ba", "product"], "lines": [
+      {"label": "Business & Strategy", "items": ["Data-Driven Decision Making", "GTM Strategy", "North Star Metric", "SaaS Metrics (CAC, LTV, Churn)"]},
+      {"label": "Core Tools", "items": ["SQL", "Excel (Pivot Tables, Power Query)", "PowerPoint", "Power BI (DAX)"]},
+      {"label": "Analytics Methods", "items": ["KPI Tracking", "Funnel Analysis", "A/B Testing", "Data Cleaning"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Strategic Thinking", "Communication", "Leadership", "Adaptability"]}]},
+    {"id": "SK-14", "focus": "business analyst, light technical", "families": ["ba", "consulting"], "lines": [
+      {"label": "Business Analysis & Consulting", "items": ["A/B Testing", "Data-Driven Decision Making", "SEO", "KPI Tracking"]},
+      {"label": "Visualization & Reporting", "items": ["Power BI", "Tableau", "MS Excel (Pivot Tables, Power Query)", "PowerPoint"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Professional Skills", "items": ["Analytical Thinking", "Communication", "Leadership", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-15", "focus": "product analyst, core", "families": ["product"], "lines": [
+      {"label": "Product Analytics", "items": ["A/B Testing", "Funnel Analysis", "AARRR Funnel", "North Star Metric", "KPI Tracking"]},
+      {"label": "Growth Metrics", "items": ["SaaS Metrics (CAC, LTV, Churn, MRR/ARR)", "CRO", "UTM & Campaign Tracking"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "BI & Analytics Tools", "items": ["Looker Studio", "Google Analytics 4", "Tableau", "Power BI (DAX)", "Excel"]},
+      {"label": "Soft Skills", "items": ["Strategic Thinking", "Analytical Thinking", "Communication", "Problem-Solving"]}]},
+    {"id": "SK-16", "focus": "product analyst, experimentation", "families": ["product", "growth"], "lines": [
+      {"label": "Experimentation", "items": ["A/B Testing", "Experiment Design", "Experiment Tracking", "Funnel Analysis"]},
+      {"label": "Product & Business", "items": ["SaaS Metrics (CAC, LTV, Churn)", "AARRR Funnel", "North Star Metric", "GTM Strategy", "CRO"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "BI & Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Google Analytics 4", "Looker Studio"]}]},
+    {"id": "SK-17", "focus": "product analyst, data first", "families": ["product", "da"], "lines": [
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Product Analytics", "items": ["Funnel Analysis", "North Star Metric", "KPI Tracking", "Exploratory Data Analysis", "Segmentation"]},
+      {"label": "Analytics Tools", "items": ["Google Analytics 4", "Looker Studio", "Tableau", "Power BI (DAX)", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "Experimentation", "items": ["A/B Testing", "Experiment Design", "Conversion Rate Optimization"]}]},
+    {"id": "SK-18", "focus": "product analyst, business view", "families": ["product", "ba"], "lines": [
+      {"label": "Product & Business", "items": ["SaaS Metrics (CAC, LTV, Churn, MRR/ARR)", "AARRR Funnel", "North Star Metric", "Go-To-Market Strategy"]},
+      {"label": "Analytics Methods", "items": ["A/B Testing", "Funnel Analysis", "KPI Tracking", "Exploratory Data Analysis"]},
+      {"label": "Core Tools", "items": ["SQL", "Python", "Excel", "Power BI", "Tableau", "Looker Studio"]},
+      {"label": "Soft Skills", "items": ["Strategic Thinking", "Analytical Thinking", "Communication", "Team Collaboration"]}]},
+    {"id": "SK-19", "focus": "growth analyst, SEO and experiments", "families": ["growth"], "lines": [
+      {"label": "SEO & Experimentation", "items": ["SEO", "A/B Testing", "LLM-driven Analysis", "Google Search Console", "Experiment Tracking"]},
+      {"label": "Growth & Marketing Analytics", "items": ["Google Analytics 4", "UTM & Campaign Tracking", "Funnel Analysis", "CRO", "AARRR Funnel"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "BI & Visualization", "items": ["Looker Studio", "Power BI (DAX)", "Tableau", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Strategic Thinking", "Communication", "Adaptability"]}]},
+    {"id": "SK-20", "focus": "growth analyst, metrics", "families": ["growth", "product"], "lines": [
+      {"label": "Growth Metrics", "items": ["SaaS Metrics (CAC, LTV, Churn, MRR/ARR)", "North Star Metric", "AARRR Funnel", "CRO"]},
+      {"label": "Growth & Marketing Analytics", "items": ["Google Analytics 4", "Google Search Console", "UTM & Campaign Tracking", "SEO"]},
+      {"label": "Experimentation", "items": ["A/B Testing", "Funnel Analysis", "KPI Tracking", "Ranking Trend Tracking"]},
+      {"label": "Core Tools", "items": ["SQL", "Excel (Pivot Tables, Power Query)", "Looker Studio", "Power BI (DAX)", "Python"]}]},
+    {"id": "SK-21", "focus": "revenue and growth", "families": ["growth", "bi"], "lines": [
+      {"label": "Business Metrics", "items": ["SaaS Metrics (CAC, LTV, Churn, MRR/ARR)", "Conversion Rate Optimization", "Go-To-Market Strategy"]},
+      {"label": "Analytics Methods", "items": ["Funnel Analysis", "KPI Tracking", "Sales Segmentation", "Trend Analysis", "A/B Testing"]},
+      {"label": "BI & Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Excel (Pivot Tables, Power Query)", "Google Analytics 4", "Looker Studio"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-22", "focus": "marketing data", "families": ["growth", "da"], "lines": [
+      {"label": "Growth & Marketing Analytics", "items": ["Google Analytics 4", "UTM & Campaign Tracking", "SEO", "Conversion Rate Optimization"]},
+      {"label": "Analytics Tools", "items": ["Looker Studio", "Google Search Console", "Power BI (DAX)", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "Analysis Methods", "items": ["A/B Testing", "Funnel Analysis", "KPI Tracking", "Exploratory Data Analysis", "Data Cleaning"]}]},
+    {"id": "SK-23", "focus": "consulting, core", "families": ["consulting"], "lines": [
+      {"label": "Consulting Toolkit", "items": ["Excel (Pivot Tables, Power Query)", "PowerPoint", "Data-Driven Decision Making", "KPI Tracking"]},
+      {"label": "Business & Strategy", "items": ["Go-To-Market Strategy", "SaaS Metrics (CAC, LTV, Churn)", "North Star Metric", "Funnel Analysis"]},
+      {"label": "Data Tools", "items": ["SQL", "Python (Pandas, NumPy)", "Power BI (DAX)", "Tableau"]},
+      {"label": "Professional Skills", "items": ["Strategic Thinking", "Analytical Thinking", "Communication", "Leadership", "Problem-Solving"]}]},
+    {"id": "SK-24", "focus": "consulting, analysis", "families": ["consulting", "ba"], "lines": [
+      {"label": "Business Analysis & Consulting", "items": ["Data-Driven Decision Making", "A/B Testing", "Segmentation", "Trend Analysis"]},
+      {"label": "Visualization & Reporting", "items": ["PowerPoint", "Power BI", "Tableau", "MS Excel (Pivot Tables, Power Query)"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Soft Skills", "items": ["Communication", "Strategic Thinking", "Problem-Solving", "Leadership", "Team Collaboration"]}]},
+    {"id": "SK-25", "focus": "strategy analyst", "families": ["consulting", "ba"], "lines": [
+      {"label": "Business & Strategy", "items": ["Go-To-Market Strategy", "North Star Metric", "SaaS Metrics (CAC, LTV, Churn, MRR/ARR)", "AARRR Funnel"]},
+      {"label": "Decision Support", "items": ["Data-Driven Decision Making", "KPI Tracking", "A/B Testing", "Funnel Analysis"]},
+      {"label": "Core Tools", "items": ["SQL", "Excel (Pivot Tables, Power Query)", "PowerPoint", "Power BI (DAX)", "Tableau"]},
+      {"label": "Soft Skills", "items": ["Strategic Thinking", "Analytical Thinking", "Leadership", "Communication", "Adaptability"]}]},
+    {"id": "SK-26", "focus": "operations analyst", "families": ["ba", "bi"], "lines": [
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Trend Analysis", "Excel (Pivot Tables, Power Query)", "Power BI (DAX)"]},
+      {"label": "Data Preparation", "items": ["Data Cleaning", "ETL", "Data Integration", "Data Aggregation"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Professional Skills", "items": ["Problem-Solving", "Communication", "Team Collaboration", "Adaptability", "Analytical Thinking"]}]},
+    {"id": "SK-27", "focus": "operations, automation", "families": ["ba", "growth"], "lines": [
+      {"label": "Data Tools", "items": ["SQL", "Python (Pandas, NumPy)", "Excel (Pivot Tables, Power Query)", "Power BI (DAX)"]},
+      {"label": "Analytics Methods", "items": ["KPI Tracking", "Data Cleaning", "ETL", "Data Integration", "Funnel Analysis"]},
+      {"label": "Decision Support", "items": ["Data-Driven Decision Making", "LLM-driven Analysis", "A/B Testing"]},
+      {"label": "Soft Skills", "items": ["Problem-Solving", "Adaptability", "Communication", "Team Collaboration"]}]},
+    {"id": "SK-28", "focus": "analytics consultant", "families": ["consulting", "da"], "lines": [
+      {"label": "Data Tools", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)", "Power BI (DAX)", "Tableau", "Looker Studio"]},
+      {"label": "Analytics Methods", "items": ["Exploratory Data Analysis", "A/B Testing", "KPI Tracking", "Funnel Analysis", "ETL"]},
+      {"label": "Consulting Toolkit", "items": ["Data-Driven Decision Making", "PowerPoint", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "Professional Skills", "items": ["Communication", "Analytical Thinking", "Strategic Thinking", "Problem-Solving"]}]},
+    {"id": "SK-29", "focus": "revenue analyst", "families": ["bi", "growth"], "lines": [
+      {"label": "Business Metrics", "items": ["SaaS Metrics (CAC, LTV, Churn, MRR/ARR)", "Sales Segmentation", "KPI Tracking", "Trend Analysis"]},
+      {"label": "BI & Visualization", "items": ["Power BI (DAX)", "Tableau", "Interactive Dashboards", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "SQL & Databases", "items": ["SQL (PostgreSQL, MySQL)", "CTEs", "Window Functions", "Subqueries"]},
+      {"label": "Analysis Methods", "items": ["Funnel Analysis", "CRO", "A/B Testing", "Exploratory Data Analysis"]}]},
+    {"id": "SK-30", "focus": "decision support", "families": ["ba", "da"], "lines": [
+      {"label": "Decision Support", "items": ["Data-Driven Decision Making", "KPI Tracking", "Trend Analysis", "Segmentation", "A/B Testing"]},
+      {"label": "Core Tools", "items": ["SQL", "Python (Pandas, NumPy)", "Excel (Pivot Tables, Power Query)", "Power BI (DAX)", "Tableau"]},
+      {"label": "Data Preparation", "items": ["Data Cleaning", "ETL", "Data Integration", "Data Aggregation"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Strategic Thinking", "Problem-Solving", "Communication"]}]},
+    {"id": "SK-31", "focus": "data analyst, visualization", "families": ["da", "bi"], "lines": [
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "BI & Visualization", "items": ["Tableau", "Power BI (DAX)", "Looker Studio", "Data Visualization"]},
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis", "Trend Analysis", "Segmentation", "Data Aggregation"]},
+      {"label": "Data Preparation", "items": ["Data Cleaning", "ETL", "Data Integration", "Query Optimization"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving", "Adaptability"]}]},
+    {"id": "SK-32", "focus": "BI, SQL first", "families": ["bi", "da"], "lines": [
+      {"label": "SQL Techniques", "items": ["Window Functions", "CTEs", "Subqueries", "Query Optimization", "Schema Design"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Dashboards & Reporting", "items": ["Power BI (DAX)", "Slicers & Drill-downs", "Tableau", "Looker Studio", "KPI Tracking"]},
+      {"label": "Analytics Methods", "items": ["Exploratory Data Analysis", "Data Cleaning", "Trend Analysis", "A/B Testing"]}]},
+    {"id": "SK-33", "focus": "experimentation analyst", "families": ["product", "growth", "da"], "lines": [
+      {"label": "Experimentation", "items": ["A/B Testing", "Experiment Design", "Experiment Tracking", "Ranking Trend Tracking"]},
+      {"label": "Analytics Methods", "items": ["Funnel Analysis", "KPI Tracking", "Exploratory Data Analysis", "Data Cleaning"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "Analytics Tools", "items": ["Google Analytics 4", "Looker Studio", "Power BI (DAX)", "Tableau", "Google Search Console"]}]},
+    {"id": "SK-34", "focus": "marketing analyst", "families": ["growth", "bi"], "lines": [
+      {"label": "Growth & Marketing Analytics", "items": ["SEO", "Google Search Console", "Google Analytics 4", "UTM & Campaign Tracking"]},
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Ranking Trend Tracking", "Looker Studio", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "Experimentation", "items": ["A/B Testing", "CRO", "Funnel Analysis", "AARRR Funnel"]},
+      {"label": "Core Tools", "items": ["SQL", "Python", "Power BI", "Tableau", "PowerPoint"]}]},
+    {"id": "SK-35", "focus": "generalist, compact business", "families": ["ba", "product", "da"], "lines": [
+      {"label": "Data Tools", "items": ["SQL", "Python", "Excel", "Power BI", "Tableau", "Looker Studio", "Google Analytics 4"]},
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis (EDA)", "A/B Testing", "Funnel Analysis", "KPI Tracking"]},
+      {"label": "Business Metrics", "items": ["SaaS Metrics (CAC, LTV, Churn)", "North Star Metric", "CRO", "GTM Strategy"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-36", "focus": "data analyst, Python libraries", "families": ["da"], "lines": [
+      {"label": "Python & Libraries", "items": ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"]},
+      {"label": "SQL & Databases", "items": ["SQL", "PostgreSQL", "MySQL", "Window Functions", "CTEs", "Subqueries"]},
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis", "Data Cleaning", "Filtering & Aggregation", "Trend Analysis"]},
+      {"label": "BI & Visualization", "items": ["Tableau", "Power BI (DAX)", "Excel (Pivot Tables, Power Query)"]}]},
+    {"id": "SK-37", "focus": "BI with web analytics", "families": ["bi", "growth"], "lines": [
+      {"label": "BI & Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Google Analytics 4", "Google Search Console"]},
+      {"label": "Spreadsheets & BI", "items": ["Excel (Pivot Tables, Power Query)", "PowerPoint", "Interactive Dashboards"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Trend Analysis", "Funnel Analysis", "Segmentation"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-38", "focus": "consulting, strategy with SEO", "families": ["consulting", "growth"], "lines": [
+      {"label": "Business Analysis & Consulting", "items": ["Data-Driven Decision Making", "SEO Strategy", "A/B Testing", "KPI Tracking"]},
+      {"label": "Business & Strategy", "items": ["Go-To-Market Strategy", "North Star Metric", "AARRR Funnel", "SaaS Metrics (CAC, LTV, Churn)"]},
+      {"label": "Core Tools", "items": ["Excel (Pivot Tables, Power Query)", "PowerPoint", "SQL", "Power BI (DAX)"]},
+      {"label": "Professional Skills", "items": ["Strategic Thinking", "Communication", "Leadership", "Problem-Solving"]}]},
+    {"id": "SK-39", "focus": "reporting analyst", "families": ["bi", "ba"], "lines": [
+      {"label": "Dashboards & Reporting", "items": ["Power BI (DAX)", "Interactive Dashboards", "Tableau", "Looker Studio", "PowerPoint"]},
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Experiment Tracking", "Trend Analysis", "Funnel Analysis"]},
+      {"label": "Data Preparation", "items": ["SQL (PostgreSQL, MySQL)", "Data Cleaning", "ETL", "Data Integration"]},
+      {"label": "Soft Skills", "items": ["Communication", "Analytical Thinking", "Problem-Solving", "Adaptability"]}]},
+    {"id": "SK-40", "focus": "performance analyst", "families": ["bi", "growth", "ba"], "lines": [
+      {"label": "Analytics Methods", "items": ["KPI Tracking", "Trend Analysis", "A/B Testing", "Funnel Analysis", "Segmentation"]},
+      {"label": "Analytics Tools", "items": ["Excel (Pivot Tables, Power Query)", "Power BI (DAX)", "Tableau", "Google Analytics 4"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]},
+      {"label": "Growth Metrics", "items": ["SaaS Metrics (CAC, LTV, Churn)", "CRO", "North Star Metric"]}]},
+    {"id": "SK-41", "focus": "decision analyst", "families": ["da", "ba", "consulting"], "lines": [
+      {"label": "Decision Support", "items": ["Data-Driven Decision Making", "A/B Testing", "Experiment Design", "Trend Analysis"]},
+      {"label": "Data Tools", "items": ["SQL", "Python (Pandas, NumPy)", "Excel (Pivot Tables, Power Query)", "Tableau", "Power BI (DAX)"]},
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis", "Segmentation", "Funnel Analysis", "KPI Tracking"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Strategic Thinking", "Problem-Solving", "Communication"]}]},
+    {"id": "SK-42", "focus": "BI, data engineering side", "families": ["bi", "da"], "lines": [
+      {"label": "SQL & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Schema Design", "Query Optimization", "CTEs", "Window Functions"]},
+      {"label": "Data Preparation", "items": ["ETL", "Data Integration", "Data Cleaning", "Data Aggregation"]},
+      {"label": "BI & Visualization", "items": ["Power BI (DAX)", "Tableau", "Looker Studio"]},
+      {"label": "Python & Libraries", "items": ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"]}]},
+    {"id": "SK-43", "focus": "analytics with LLM work", "families": ["da", "product", "growth"], "lines": [
+      {"label": "Analytics Methods", "items": ["LLM-driven Analysis", "A/B Testing", "KPI Tracking", "Exploratory Data Analysis"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Google Analytics 4", "Excel"]},
+      {"label": "Data Preparation", "items": ["Data Cleaning", "ETL", "Data Integration"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Adaptability", "Communication", "Problem-Solving"]}]},
+    {"id": "SK-44", "focus": "growth, SEO centred", "families": ["growth", "product"], "lines": [
+      {"label": "SEO & Experimentation", "items": ["SEO Strategy", "A/B Testing", "Experiment Tracking", "Google Search Console"]},
+      {"label": "Product & Business", "items": ["SaaS Metrics (CAC, LTV, Churn)", "AARRR Funnel", "North Star Metric", "GTM Strategy", "CRO"]},
+      {"label": "BI & Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Excel (Pivot Tables, Power Query)", "Google Analytics 4", "Looker Studio"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy, Matplotlib, Seaborn)"]}]},
+    {"id": "SK-45", "focus": "business operations", "families": ["ba", "growth"], "lines": [
+      {"label": "Business Metrics", "items": ["KPI Tracking", "North Star Metric", "SaaS Metrics (CAC, LTV, Churn)", "Funnel Analysis"]},
+      {"label": "Core Tools", "items": ["Excel (Pivot Tables, Power Query)", "SQL", "Power BI (DAX)", "PowerPoint", "Looker Studio"]},
+      {"label": "Analysis Methods", "items": ["Trend Analysis", "Segmentation", "Data Cleaning", "A/B Testing"]},
+      {"label": "Soft Skills", "items": ["Communication", "Team Collaboration", "Problem-Solving", "Adaptability", "Leadership"]}]},
+    {"id": "SK-46", "focus": "product, BI side", "families": ["product", "bi"], "lines": [
+      {"label": "Product Analytics", "items": ["Funnel Analysis", "KPI Tracking", "North Star Metric", "Segmentation"]},
+      {"label": "Dashboards & Reporting", "items": ["Looker Studio", "Tableau", "Power BI (DAX)", "Interactive Dashboards"]},
+      {"label": "Experimentation", "items": ["A/B Testing", "Experiment Design", "CRO", "UTM & Campaign Tracking"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]}]},
+    {"id": "SK-47", "focus": "consulting, data tools", "families": ["consulting", "bi"], "lines": [
+      {"label": "Consulting Toolkit", "items": ["PowerPoint", "Excel (Pivot Tables, Power Query)", "Data-Driven Decision Making", "Segmentation"]},
+      {"label": "Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Google Analytics 4"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Business & Strategy", "items": ["Go-To-Market Strategy", "SaaS Metrics (CAC, LTV, Churn)", "North Star Metric", "CRO"]},
+      {"label": "Soft Skills", "items": ["Strategic Thinking", "Communication", "Leadership", "Adaptability"]}]},
+    {"id": "SK-48", "focus": "insights analyst", "families": ["da", "product"], "lines": [
+      {"label": "Analysis Methods", "items": ["Exploratory Data Analysis", "Trend Analysis", "Segmentation", "Funnel Analysis", "A/B Testing"]},
+      {"label": "Data Tools", "items": ["SQL", "Python (Pandas, NumPy, Matplotlib, Seaborn)", "Excel (Pivot Tables, Power Query)"]},
+      {"label": "BI & Visualization", "items": ["Power BI (DAX)", "Tableau", "Looker Studio", "Data Visualization"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving", "Strategic Thinking"]}]},
+    {"id": "SK-49", "focus": "growth operations", "families": ["growth", "ba"], "lines": [
+      {"label": "Growth & Marketing Analytics", "items": ["UTM & Campaign Tracking", "Google Analytics 4", "CRO", "SEO", "Funnel Analysis"]},
+      {"label": "Reporting & KPIs", "items": ["KPI Tracking", "Looker Studio", "Excel (Pivot Tables, Power Query)", "Power BI (DAX)"]},
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "Professional Skills", "items": ["Problem-Solving", "Communication", "Adaptability", "Team Collaboration"]}]},
+    {"id": "SK-50", "focus": "data preparation for business analysis", "families": ["ba", "da"], "lines": [
+      {"label": "Data Preparation", "items": ["Data Cleaning", "Data Integration", "ETL", "Query Optimization"]},
+      {"label": "Business Analysis & Consulting", "items": ["Data-Driven Decision Making", "KPI Tracking", "A/B Testing"]},
+      {"label": "Core Tools", "items": ["SQL", "Excel (Pivot Tables, Power Query)", "Power BI (DAX)", "Tableau", "PowerPoint"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving", "Team Collaboration"]}]},
+    {"id": "SK-51", "focus": "compact, four lines", "families": ["da", "bi", "ba"], "lines": [
+      {"label": "Languages & Databases", "items": ["SQL (PostgreSQL, MySQL)", "Python (Pandas, NumPy)"]},
+      {"label": "BI & Analytics Tools", "items": ["Power BI (DAX)", "Tableau", "Excel (Pivot Tables, Power Query)", "Looker Studio"]},
+      {"label": "Analytics Methods", "items": ["A/B Testing", "KPI Tracking", "Exploratory Data Analysis", "Data Cleaning"]},
+      {"label": "Soft Skills", "items": ["Analytical Thinking", "Communication", "Problem-Solving"]}]},
+    {"id": "SK-52", "focus": "strategy and operations", "families": ["consulting", "ba"], "lines": [
+      {"label": "Business & Strategy", "items": ["Go-To-Market Strategy", "North Star Metric", "Data-Driven Decision Making"]},
+      {"label": "Analytics Methods", "items": ["KPI Tracking", "Funnel Analysis", "Trend Analysis", "A/B Testing"]},
+      {"label": "Core Tools", "items": ["SQL", "Excel (Pivot Tables, Power Query)", "PowerPoint", "Tableau", "Looker Studio"]},
+      {"label": "Soft Skills", "items": ["Strategic Thinking", "Leadership", "Communication", "Problem-Solving", "Team Collaboration"]}]}
+  ]
+}

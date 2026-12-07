@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autopilot AI - Personal Tab Agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-icon">✨</div>
+      <div class="logo-text">
+        <h2>Autopilot AI</h2>
+        <span class="subtext">Personal Chat • Tab Autopilot • Job Apply</span>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span id="providerBadge" class="provider-pill" title="Active AI routing mode">Auto</span>
+      <div id="statusPill" class="status-pill idle">Idle</div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-chat">💬 AI Chat</button>
+    <button class="tab-btn" data-tab="tab-apply">⚡ Apply</button>
+    <button class="tab-btn" data-tab="tab-cover">✍️ Cover</button>
+    <button class="tab-btn" data-tab="tab-qa">🧠 Memory</button>
+    <button class="tab-btn" data-tab="tab-vault">🗄️ Profile</button>
+    <button class="tab-btn" data-tab="tab-settings">⚙️ Settings</button>
+  </nav>
+
+  <div id="uiToastBanner" class="ui-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- TAB 0: PERSONAL AI CHAT & GENERAL TAB AUTOPILOT (DEFAULT) -->
+  <section id="tab-chat" class="tab-pane active chat-pane">
+    <div class="chat-context-bar">
+      <div class="chat-tab-chip" id="chatActiveTabBadge" title="Active browser tab">🌐 Detecting tab...</div>
+      <div class="chat-bar-actions">
+        <select id="chatProviderSelect" class="chat-mini-select" title="Choose AI Provider">
+          <option value="auto">🤖 Auto</option>
+          <option value="nvidia">🟢 NVIDIA</option>
+          <option value="gemini">✨ Gemini</option>
+        </select>
+        <select id="chatSessionSelect" class="chat-mini-select" title="Switch recent chat" style="max-width:80px;"></select>
+        <button type="button" id="btnNewChat" class="btn btn-sm btn-secondary" title="Start a fresh new chat">+ New</button>
+        <button type="button" id="btnClearChat" class="btn btn-sm btn-secondary" title="Clear current chat messages and start fresh">🗑️ Clear</button>
+      </div>
+    </div>
+
+    <div class="chat-page-tools">
+      <button type="button" id="btnReadPageNow" class="btn btn-sm btn-secondary" title="Manually read visible text, forms, results & iframes from the opened tab">📖 Read Page</button>
+      <button type="button" id="btnReviewPageNow" class="btn btn-sm btn-secondary" title="Review selections, filled values & errors on the opened tab">🔍 Review Output</button>
+    </div>
+
+    <div id="pageInspectorDrawer" class="page-inspector hidden">
+      <div class="page-inspector-head">
+        <span id="pageInspectorSummary" class="page-inspector-summary">No page read yet.</span>
+        <div style="display:flex; gap:4px;">
+          <button type="button" id="btnAskAboutPageData" class="btn btn-sm btn-primary" title="Analyze this extracted page data in Chat">💬 Ask AI</button>
+          <button type="button" id="btnCloseInspector" class="btn btn-sm btn-secondary" title="Close preview">✕</button>
+        </div>
+      </div>
+      <pre id="pageInspectorText" class="page-inspector-text"></pre>
+    </div>
+
+    <div id="chatKeyBanner" class="card banner-card hidden" style="padding:8px 10px; border-color: rgba(245, 158, 11, 0.45);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:11px; color:#fde68a;">Add your free <strong>NVIDIA NIM</strong> and/or <strong>Gemini</strong> API key to start chatting.</span>
+        <button type="button" id="btnChatOpenSettings" class="btn btn-sm btn-primary">⚙️ Keys</button>
+      </div>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+      <div id="chatWelcome" class="chat-welcome">
+        <div class="welcome-title">Personal Tab Autopilot</div>
+        <p class="welcome-desc">Tell me anything to do in your opened tab — fill any form, compare listings, pick your best match, review output, or answer using your saved profile &amp; memory.</p>
+        <div class="starter-chips">
+          <button type="button" class="starter-chip" data-prompt="Fill out the visible form on this tab using my saved profile and memory, then review all values and pause before submitting.">📝 Fill this form</button>
+          <button type="button" class="starter-chip" data-prompt="Compare the visible results or options on this page against my profile & criteria, choose the best match for my type, explain why it fits best, and open or select it.">🎯 Best Match for Me</button>
+          <button type="button" class="starter-chip" data-prompt="Read this opened tab thoroughly and give me a clear, structured summary of the key points and available actions.">📖 Summarize tab</button>
+          <button type="button" class="starter-chip" data-prompt="Extract the key details, results, contacts, or table items from this page.">🔍 Extract details</button>
+          <button type="button" class="starter-chip" data-prompt="Review my current selections, inputs, and output on this page against my profile & rules. Report any issues and fix them.">✅ Review page</button>
+          <button type="button" class="starter-chip" data-prompt="Look at the screen and explain what is on this page or what to do next." data-screenshot="1">📸 Inspect screen</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chatApprovalCard" class="chat-approval-card hidden">
+      <div class="approval-title">⏸️ Confirm before final action</div>
+      <div id="chatApprovalSummary" class="approval-summary"></div>
+      <div class="approval-actions">
+        <button type="button" id="btnApproveChatAction" class="btn btn-sm" style="background:#10b981; color:#fff; flex:1;">✅ Approve &amp; Execute</button>
+        <button type="button" id="btnRejectChatAction" class="btn btn-sm btn-secondary" style="flex:0.8;">⏸️ Leave for Me</button>
+      </div>
+    </div>
+
+    <div class="chat-composer">
+      <div class="chat-toggles">
+        <label class="toggle-pill"><input type="checkbox" id="chkChatReadTab" checked><span>👁️ Read Tab</span></label>
+        <label class="toggle-pill"><input type="checkbox" id="chkChatPersonalData" checked><span>🧠 My Data</span></label>
+        <label class="toggle-pill"><input type="checkbox" id="chkChatScreenshot"><span>📸 Screenshot</span></label>
+      </div>
+      <div class="chat-input-row">
+        <textarea id="chatInput" rows="2" placeholder="Ask anything or give instructions for this tab... (Enter sends, Shift+Enter newline)"></textarea>
+        <div class="chat-send-col">
+          <button type="button" id="btnSendChat" class="btn btn-primary btn-send">Send</button>
+          <button type="button" id="btnStopChat" class="btn btn-danger btn-sm hidden">⏹️ Stop</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: AUTO-APPLY -->
+  <section id="tab-apply" class="tab-pane">
+    <div class="card banner-card">
+      <div class="banner-title">🟢 Auto-Learning Active</div>
+      <p class="banner-text">
+        Every answer you type on any job portal is <strong>automatically saved</strong> to memory in real time.
+      </p>
+    </div>
+
+    <!-- Prominent Custom Instructions Area -->
+    <div class="form-group custom-instructions-card" style="margin-top: 6px; padding: 10px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px;">
+      <label for="taskPrompt" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-weight: 600; color: #60a5fa;">🎯 Custom Instructions for AI:</span>
+        <span style="font-size: 10px; color: var(--accent); font-weight: normal;">Overrides default behavior</span>
+      </label>
+      <textarea id="taskPrompt" rows="3" placeholder="Tell the agent what to do, e.g.:
+• Fill form using my data, but DO NOT click final submit
+• For notice period, write '15 days'
+• Select 'Yes' for relocation
+• Skip salary question"></textarea>
+      
+      <!-- Quick Chips -->
+      <div class="instruction-chips" style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px;">
+        <button type="button" class="chip" data-target="taskPrompt" data-text="Do not click final submit application.">🛑 Do Not Submit</button>
+        <button type="button" class="chip" data-target="taskPrompt" data-text="Open to relocate / hybrid work.">📍 Open to Relocate</button>
+        <button type="button" class="chip" data-target="taskPrompt" data-text="Fill all required fields only.">✏️ Required Only</button>
+        <button type="button" class="chip" data-target="taskPrompt" data-text="Notice period: 15 days.">🏢 15 Days Notice</button>
+        <button type="button" class="chip" data-target="taskPrompt" data-text="Notice period: 30 days.">📅 30 Days Notice</button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:4px; margin-top:4px; padding:6px 8px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28); border-radius:6px; font-size:11px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0; color:#e2e8f0;">
+          <input type="checkbox" id="feedDirectOnly" checked style="accent-color:#10b981;">
+          <span>Direct No-Login ATS only (Greenhouse, Lever, Ashby, etc.)</span>
+        </label>
+        <div style="display:flex; align-items:center; gap:4px;">
+          <label for="feedLimit" style="margin:0; font-size:10.5px;">Limit</label>
+          <input type="number" id="feedLimit" value="25" min="1" max="75" style="width:48px; padding:2px 4px; font-size:11px;">
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; border-top:1px solid rgba(148,163,184,0.2); padding-top:4px;">
+        <input type="text" id="resumeSearchInput" placeholder="Search jobhunt.run PDF..." style="flex:0.85; padding:3px 6px; font-size:11px;">
+        <select id="resumeSelect" style="flex:1.35; padding:3px 6px; font-size:11px;">
+          <option value="auto">✨ Auto-Match Best PDF (jobhunt.run)</option>
+        </select>
+        <span id="resumeCountBadge" style="font-size:10px; color:#93c5fd; white-space:nowrap;">...</span>
+        <button type="button" id="btnRefreshBridge" title="Reconnect to local sync server (127.0.0.1:8765)" style="background:none; border:1px solid rgba(148,163,184,0.3); border-radius:4px; color:#93c5fd; cursor:pointer; font-size:10px; padding:2px 5px;">🔄</button>
+      </div>
+    </div>
+
+    <div class="action-bar-top" style="margin-top: 6px; display: flex; gap: 6px;">
+      <button id="btnAutoFill" class="btn btn-primary btn-large" style="flex: 1.2;">
+        🚀 Auto-Fill Tab
+      </button>
+      <button id="btnRunFeed" class="btn btn-large" style="background: #059669; color: #fff; flex: 1; font-weight: 600;" title="Open and apply to direct no-login jobs from data/jobs.csv">
+        📋 Run Direct Feed
+      </button>
+    </div>
+
+    <div class="action-controls" style="margin-top: 4px;">
+      <button id="btnSkipJob" class="btn btn-secondary btn-sm" disabled>Skip Job</button>
+      <button id="btnSaveApplied" class="btn btn-secondary btn-sm" title="Save current submitted job to Jobhunt">✅ Save Applied</button>
+      <button id="btnStopAgent" class="btn btn-danger btn-sm" disabled>⏹️ Stop Agent</button>
+      <button id="btnClearLog" class="btn btn-secondary btn-sm" title="Clear log">🧹 Clear Log</button>
+    </div>
+
+    <!-- Live Execution Timeline -->
+    <div class="log-section">
+      <div class="log-header">
+        <span>Activity &amp; Decision Log</span>
+      </div>
+      <div id="logContainer" class="log-container">
+        <div class="log-entry info">Ready. Enter any custom instructions above and click "Auto-Fill Tab".</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: COVER LETTER GENERATOR -->
+  <section id="tab-cover" class="tab-pane">
+    <div class="pane-header">
+      <div>
+        <h3>Cover Letter Generator</h3>
+        <span class="subtext">Auto-reads JD from active tab + Custom Instructions</span>
+      </div>
+    </div>
+
+    <!-- Custom Instructions for Cover Letter -->
+    <div class="form-group custom-instructions-card" style="margin-bottom: 8px; padding: 10px; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 8px;">
+      <label for="clCustomInstructions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-weight: 600; color: #a78bfa;">🎯 Custom Instructions for Cover Letter:</span>
+        <span style="font-size: 10px; color: var(--text-secondary);">Human-Tone Writing Mode</span>
+      </label>
+      <textarea id="clCustomInstructions" rows="2" placeholder="e.g. Emphasize SQL & A/B testing; mention I am willing to relocate to Gurugram/Bengaluru; keep under 250 words; highlight IIT Dhanbad background..."></textarea>
+      
+      <div class="instruction-chips" style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px;">
+        <button type="button" class="chip" data-target="clCustomInstructions" data-text="Emphasize my SQL and Power BI project experience.">📊 Emphasize SQL/BI</button>
+        <button type="button" class="chip" data-target="clCustomInstructions" data-text="Highlight my 25% organic ranking growth at Predis.ai.">📈 Predis.ai 25% Growth</button>
+        <button type="button" class="chip" data-target="clCustomInstructions" data-text="State that I am open to relocation.">📍 Ready to Relocate</button>
+        <button type="button" class="chip" data-target="clCustomInstructions" data-text="Keep the letter crisp and under 250 words.">⚡ Under 250 Words</button>
+        <button type="button" class="chip" data-target="clCustomInstructions" data-text="Mention willingness to work from office 5 days a week.">🏢 5 Days In-Office</button>
+      </div>
+    </div>
+
+    <!-- 1-Click Auto-Read & Generate Button -->
+    <div class="action-bar-top" style="margin-bottom: 6px;">
+      <button id="btnReadAndGenerateCL" class="btn btn-primary btn-large">
+        📖 Read Job from Page &amp; Generate
+      </button>
+    </div>
+
+    <div class="card banner-card" style="margin-bottom: 6px;">
+      <p class="banner-text">
+        Clicking the button above reads the <strong>Job Title, Company, and full Job Description (JD)</strong> directly from your active browser tab, applies your custom instructions, and drafts an institutional cover letter.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label for="clTargetRole">Job Title (Auto-detected):</label>
+      <input type="text" id="clTargetRole" placeholder="e.g. Data Analyst (detected from page)">
+    </div>
+
+    <div class="form-group">
+      <label for="clCompany">Company Name (Auto-detected):</label>
+      <input type="text" id="clCompany" placeholder="e.g. Spotify (detected from page)">
+    </div>
+
+    <div class="form-group">
+      <label for="clDescription">Extracted Job Requirements / JD:</label>
+      <textarea id="clDescription" rows="3" placeholder="Job description extracted from webpage will appear here..."></textarea>
+    </div>
+
+    <button id="btnGenerateCoverLetter" class="btn btn-secondary" style="width: 100%;">
+      🔄 Regenerate with Above Details
+    </button>
+
+    <div id="clResultArea" class="form-group hidden" style="margin-top: 10px;">
+      <label>Your High-Impact Cover Letter:</label>
+      <textarea id="clOutput" rows="12"></textarea>
+      <div class="editor-actions" style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
+        <button id="btnDownloadPDF" class="btn btn-primary btn-sm">📄 Download as PDF</button>
+        <button id="btnCopyCoverLetter" class="btn btn-secondary btn-sm">📋 Copy</button>
+        <button id="btnPasteCoverLetter" class="btn btn-secondary btn-sm">📝 Auto-Paste into Page</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LEARNED Q&A MEMORY -->
+  <section id="tab-qa" class="tab-pane">
+    <div class="pane-header">
+      <div>
+        <h3>Auto-Learned Q&amp;A Memory</h3>
+        <span class="subtext" id="qaCountBadge">0 questions remembered</span>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <button id="btnSanitizeQA" class="btn btn-sm btn-secondary" title="Remove stale auto-guessed experience numbers">🧹 Clean</button>
+        <button id="btnNewQA" class="btn btn-sm btn-primary">+ Add Q&amp;A</button>
+      </div>
+    </div>
+    <p class="section-desc">Merged memory from LinkedIn Assistant &amp; Autopilot Agent. Automatically learns new form answers in real time and powers AI Chat.</p>
+
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button id="btnImportDataMem" class="btn btn-sm btn-secondary" title="Import JSON exported from LinkedIn Assistant or backup">📥 Import JSON</button>
+      <button id="btnExportDataMem" class="btn btn-sm btn-secondary" title="Export Profile & Q&A Memory backup JSON">📤 Export JSON</button>
+      <button id="btnSyncWorkspaceMem" class="btn btn-sm btn-secondary" title="Load apply_answers.json from local sync server">🔄 Sync Bridge</button>
+      <input type="file" id="importDataFile" accept=".json,application/json" class="hidden">
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchQA" placeholder="🔍 Search remembered questions...">
+    </div>
+
+    <div id="qaEditor" class="card editor-card hidden">
+      <h4 id="qaEditorTitle">Add Question &amp; Answer</h4>
+      <div class="form-group">
+        <label for="qaQuestion">Question / Field Label:</label>
+        <input type="text" id="qaQuestion" placeholder="e.g. Will you now or in the future require visa sponsorship?">
+      </div>
+      <div class="form-group">
+        <label for="qaAnswer">Your Answer:</label>
+        <textarea id="qaAnswer" rows="2" placeholder="e.g. No, I am authorized to work indefinitely"></textarea>
+      </div>
+      <div class="editor-actions">
+        <button id="btnSaveQA" class="btn btn-primary btn-sm">Save</button>
+        <button id="btnCancelQA" class="btn btn-secondary btn-sm">Cancel</button>
+      </div>
+    </div>
+
+    <div id="qaList" class="qa-list"></div>
+
+    <div id="lessonsSection" class="card" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <div>
+          <strong style="font-size:12px;">📈 Auto-Learned Rules &amp; Fixes</strong>
+          <div class="subtext" id="lessonsCountBadge">0 rules learned</div>
+        </div>
+        <button type="button" id="btnClearLessons" class="btn btn-sm btn-secondary" title="Clear all auto-learned rules">🧹 Reset</button>
+      </div>
+      <div id="lessonsList" class="qa-list" style="max-height:180px; overflow-y:auto;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PROFILE VAULT -->
+  <section id="tab-vault" class="tab-pane">
+    <div class="pane-header">
+      <h3>Personal Profile Vault</h3>
+      <button id="btnSaveVault" class="btn btn-sm btn-primary">💾 Save Profile</button>
+    </div>
+    <p class="section-desc">Merged data from Autopilot Agent, LinkedIn Assistant &amp; verified workspace facts.</p>
+
+    <div class="vault-form">
+      <div class="form-row">
+        <div class="form-group half">
+          <label>First Name</label>
+          <input type="text" id="vaultFirstName">
+        </div>
+        <div class="form-group half">
+          <label>Last Name</label>
+          <input type="text" id="vaultLastName">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label>Email</label>
+          <input type="email" id="vaultEmail">
+        </div>
+        <div class="form-group half">
+          <label>Phone Number</label>
+          <input type="text" id="vaultPhone">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Current Location</label>
+        <input type="text" id="vaultLocation">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label>College / Institute</label>
+          <input type="text" id="vaultCollege">
+        </div>
+        <div class="form-group half">
+          <label>Degree &amp; Branch</label>
+          <input type="text" id="vaultDegreeBranch">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Full Education Summary</label>
+        <input type="text" id="vaultEducation">
+      </div>
+
+      <div class="form-group">
+        <label>Current Role &amp; Company</label>
+        <input type="text" id="vaultCurrentTitle">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label>Total Experience (Years)</label>
+          <input type="text" id="vaultExperienceYears" placeholder="0.5">
+        </div>
+        <div class="form-group half">
+          <label>Experience (Months)</label>
+          <input type="text" id="vaultExperienceMonths" placeholder="6">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label>Notice Period</label>
+          <input type="text" id="vaultNoticePeriod" placeholder="15 days">
+        </div>
+        <div class="form-group half">
+          <label>Expected CTC</label>
+          <input type="text" id="vaultExpectedCtc" placeholder="13 LPA">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Current Job Summary (Impact &amp; Experiments)</label>
+        <textarea id="vaultJobSummary" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Technical Skills &amp; Tools</label>
+        <textarea id="vaultSkills" rows="2"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>LinkedIn Profile URL</label>
+        <input type="text" id="vaultLinkedIn">
+      </div>
+
+      <div class="form-group">
+        <label>GitHub Profile URL</label>
+        <input type="text" id="vaultPortfolio">
+      </div>
+
+      <div class="form-group">
+        <label>Work Authorization Status</label>
+        <input type="text" id="vaultWorkAuth">
+      </div>
+
+      <div class="form-group">
+        <label>Professional Summary</label>
+        <textarea id="vaultBio" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Personal Facts &amp; Notes (Used by AI Chat on Any Website)</label>
+        <textarea id="vaultPersonalNotes" rows="5" placeholder="Projects, certifications, achievements, preferred tone, address, or any personal facts you want AI Chat to use..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SETTINGS -->
+  <section id="tab-settings" class="tab-pane">
+    <div class="pane-header">
+      <h3>AI &amp; Agent Configuration</h3>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+      <div class="form-group">
+        <label for="aiProviderMode">
+          AI Provider Routing:
+          <span class="badge-free">Dual Engine</span>
+        </label>
+        <select id="aiProviderMode">
+          <option value="auto" selected>🤖 Auto Smart-Route + Cross-Provider Failover</option>
+          <option value="gemini">✨ Gemini Free Primary (NVIDIA Fallback)</option>
+          <option value="nvidia">🟢 NVIDIA NIM Primary (Gemini Fallback)</option>
+        </select>
+        <small class="helper-text">Auto routes screenshots/long tabs &amp; deep reasoning across both keys and switches instantly if one hits rate limits.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="nvidiaApiKey">
+          NVIDIA NIM API Key:
+          <span class="badge-free">Free Tier</span>
+        </label>
+        <input type="password" id="nvidiaApiKey" placeholder="nvapi-...">
+        <small class="helper-text">
+          Get your free key at <a href="https://build.nvidia.com/" target="_blank">NVIDIA Build</a>.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="apiKey">
+          Google Gemini API Key:
+          <span class="badge-free">Free Tier</span>
+        </label>
+        <input type="password" id="apiKey" placeholder="AIzaSy...">
+        <small class="helper-text">
+          Get your free key at <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>.
+        </small>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="btnTestAiKeys" class="btn btn-sm btn-secondary">🧪 Test Configured Keys</button>
+        <span id="testKeysResult" style="font-size:11px; color:var(--text-secondary);"></span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half">
+        <label for="aiModel">Gemini Model (Vision &amp; High Effort)</label>
+        <select id="aiModel">
+          <option value="gemini-3.8-flash" selected>Gemini 3.8 Flash (Latest &amp; High Effort)</option>
+          <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
+          <option value="gemini-flash-latest">Gemini Flash Latest</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+          <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+        </select>
+      </div>
+      <div class="form-group half">
+        <label for="aiEffort">Reasoning Effort (Both Keys)</label>
+        <select id="aiEffort">
+          <option value="high" selected>🧠 High Effort (Best Accuracy)</option>
+          <option value="fast">⚡ Fast (Low Latency)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half">
+        <label for="nvidiaModel">NVIDIA Fast Model</label>
+        <select id="nvidiaModel">
+          <option value="nvidia/nemotron-3.5-lightning-30b-a3b" selected>Nemotron 3.5 Lightning 30B</option>
+          <option value="nvidia/nemotron-3.5-bolt-e4b">Nemotron 3.5 Bolt E4B</option>
+          <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">Nemotron 3.5 Super VL 120B</option>
+        </select>
+      </div>
+      <div class="form-group half">
+        <label for="nvidiaDeepModel">NVIDIA Chat/Deep Model</label>
+        <select id="nvidiaDeepModel">
+          <option value="nvidia/nemotron-3-ultra-550b-a55b" selected>Nemotron 3 Ultra 550B</option>
+          <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">Nemotron 3.5 Super VL 120B</option>
+          <option value="nvidia/nemotron-3.5-lightning-30b-a3b">Nemotron 3.5 Lightning 30B</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="toggle-pill" style="padding:8px 10px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28); border-radius:6px;">
+      <input type="checkbox" id="confirmRiskyActions" checked>
+      <span style="font-size:11.5px; color:#e2e8f0;">Pause &amp; ask in Chat before final Submit / Send / Purchase / Delete</span>
+    </label>
+
+    <!-- Global Custom Instructions -->
+    <div class="form-group" style="padding: 10px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px;">
+      <label for="globalCustomInstructions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-weight: 600; color: #60a5fa;">🌐 Global Custom Instructions:</span>
+        <span style="font-size: 10px; color: var(--accent);">Persistent Across All Tasks</span>
+      </label>
+      <textarea id="globalCustomInstructions" rows="3" placeholder="Enter persistent rules that will always apply to Chat, forms & cover letters, e.g.:
+• Never click the final submit button without my review
+• Notice period is 15 days
+• Open to relocation to Bengaluru, Gurugram, Pune, Hyderabad"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half">
+        <label for="maxSteps">Max Steps per Turn</label>
+        <input type="number" id="maxSteps" value="20" min="5" max="50">
+      </div>
+      <div class="form-group half">
+        <label for="stepDelay">Action Delay (ms)</label>
+        <input type="number" id="stepDelay" value="700" min="300" max="4000" step="100">
+      </div>
+    </div>
+
+    <div style="display:flex; gap:6px;">
+      <button type="button" id="btnImportDataSettings" class="btn btn-secondary btn-sm" style="flex:1;">📥 Import LinkedIn / Backup JSON</button>
+      <button type="button" id="btnExportDataSettings" class="btn btn-secondary btn-sm" style="flex:1;">📤 Export Backup JSON</button>
+    </div>
+
+    <div class="form-group" style="margin-top: 4px;">
+      <button id="btnSaveSettings" class="btn btn-primary" style="width: 100%;">Save Settings</button>
+    </div>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

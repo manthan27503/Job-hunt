@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updated": "2026-11-28",
+  "require_trusted_or_verified": true,
+  "min_employee_count": 200,
+  "allow_review": false,
+  "reject_edtech_roles": true,
+  "llm_verify_ambiguous": true,
+  "max_jobs_per_scan": 25,
+  "min_delay_ms": 1200,
+  "max_delay_ms": 2800,
+  "section_title": "LinkedIn Recommended Openings",
+  "keep_days": 90
+}

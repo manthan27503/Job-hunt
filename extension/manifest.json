@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Jobhunt - LinkedIn Recommended Openings",
+  "version": "1.0.0",
+  "description": "Harvests your logged-in LinkedIn Recommended jobs, filters training/placement traps, verifies employers, and injects kept openings into the jobhunt HTML report.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Jobhunt LinkedIn Openings",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
